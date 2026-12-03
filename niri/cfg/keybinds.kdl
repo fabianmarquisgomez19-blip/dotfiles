@@ -30,9 +30,6 @@ binds {
     // Please choose your own file manager.
     Mod+E                               hotkey-overlay-title="File Manager: DMS Files" { spawn "dfiles" "toggle"; }
 
-    // ─── Layout Controls ───
-    Mod+Ctrl+Shift+R                    { switch-preset-window-height; }
-
     // ─── Mouse Wheel Navigation ───
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-column-right; }
     Mod+WheelScrollUp                   cooldown-ms=150 { focus-column-left; }
