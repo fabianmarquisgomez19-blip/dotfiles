@@ -51,9 +51,6 @@ binds {
     Mod+CTRL+8                          { move-column-to-workspace 8; }
     Mod+CTRL+9                          { move-column-to-workspace 9; }
 
-    // ─── Modes ───
-    Mod+T                               { toggle-window-floating; }
-
     // ─── Screenshots ───
     CTRL+Shift+1                        { screenshot; }
     CTRL+Shift+2                        { screenshot-screen; }
