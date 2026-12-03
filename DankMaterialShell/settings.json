@@ -66,7 +66,7 @@
   "acSuspendTimeout": 1800,
   "lockBeforeSuspend": true,
   "notificationPopupPosition": 3,
-  "notificationHistoryMaxAgeDays": 3,
+  "notificationHistoryMaxAgeDays": 1,
   "osdPowerProfileEnabled": true,
   "updaterCheckOnStart": true,
   "barConfigs": [
@@ -87,23 +87,33 @@
           "showWorkspaceName": false,
           "showWorkspaceApps": true,
           "maxWorkspaceIcons": 4,
-          "workspaceAppIconSizeOffset": 0
+          "workspaceAppIconSizeOffset": 0,
+          "workspaceIndicatorStyle": "pills"
         },
         {
           "id": "focusedWindow",
           "enabled": false,
           "focusedWindowCompactMode": true,
           "focusedWindowShowIcon": true,
-          "focusedWindowSize": 1,
-          "overflowMode": "section"
+          "focusedWindowSize": 0,
+          "overflowMode": "section",
+          "overflowPriority": 0
         }
       ],
       "centerWidgets": [
         {
           "id": "clock",
-          "enabled": true,
+          "enabled": false,
           "clockDateOrder": "timeFirst",
           "clockCompactMode": false
+        },
+        {
+          "id": "island",
+          "enabled": true
+        },
+        {
+          "id": "weather",
+          "enabled": true
         }
       ],
       "rightWidgets": [
@@ -125,7 +135,10 @@
           "id": "cpuTemp",
           "enabled": true
         },
-        "memUsage",
+        {
+          "id": "memUsage",
+          "enabled": true
+        },
         {
           "id": "controlCenterButton",
           "enabled": true,
@@ -462,6 +475,10 @@
           "row": 0
         }
       ]
+    },
+    "clock": {
+      "weight": 900,
+      "date": true
     }
   },
   "spotlightSectionViewModes": {
@@ -726,5 +743,6 @@
         "autoPosition": false
       }
     }
-  ]
+  ],
+  "notificationTimeoutCritical": 5000
 }
