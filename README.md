@@ -31,16 +31,28 @@ install -Dm644 dotfiles/fish/config.fish ~/.config/fish/config.fish
 install -Dm644 dotfiles/fish/fish_variables ~/.config/fish/fish_variables
 install -Dm644 dotfiles/fish/functions/*.fish ~/.config/fish/functions/
 
+# starship (prompt de fish)
+install -Dm644 dotfiles/starship/starship.toml ~/.config/starship.toml
+
+# xdg-desktop-portal: solo fija FileChooser=dfiles; el resto se hereda del sistema
+install -Dm644 dotfiles/xdg-desktop-portal/niri-portals.conf ~/.config/xdg-desktop-portal/niri-portals.conf
+systemctl --user restart xdg-desktop-portal
+
 # systemd de usuario
 install -Dm644 dotfiles/systemd/user/audit-packages.service ~/.config/systemd/user/
 install -Dm644 dotfiles/systemd/user/audit-packages.timer ~/.config/systemd/user/
 install -Dm644 dotfiles/systemd/user/xdg-desktop-portal-gtk.service.d/*.conf ~/.config/systemd/user/xdg-desktop-portal-gtk.service.d/
+install -Dm644 dotfiles/systemd/user/dms.service.d/i18n-es.conf ~/.config/systemd/user/dms.service.d/
 systemctl --user daemon-reload
 systemctl --user enable --now audit-packages.timer
 
 # wireplumber
 install -Dm644 dotfiles/wireplumber/wireplumber.conf.d/*.conf ~/.config/wireplumber/wireplumber.conf.d/
 systemctl --user restart wireplumber
+
+# systemd de sistema (requiere root); greetd.service.d lo pone dms-greeter/install-es.sh
+sudo install -Dm644 dotfiles/systemd/system/var-cache.mount.d/lazy-unmount.conf /etc/systemd/system/var-cache.mount.d/
+sudo systemctl daemon-reload
 
 # root (udev / modprobe)
 sudo install -m644 dotfiles/udev/rules.d/*.rules /etc/udev/rules.d/

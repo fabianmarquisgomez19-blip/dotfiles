@@ -74,12 +74,20 @@ for f in "$REPO"/fish/functions/*.fish; do
     cpf "$f" "$HOME/.config/fish/functions/$(basename "$f")"
 done
 
+echo "== starship =="
+cpf "$REPO/starship/starship.toml" "$HOME/.config/starship.toml"
+
+echo "== xdg-desktop-portal =="
+cpf "$REPO/xdg-desktop-portal/niri-portals.conf" "$HOME/.config/xdg-desktop-portal/niri-portals.conf"
+run "systemctl --user restart xdg-desktop-portal" systemctl --user restart xdg-desktop-portal
+
 echo "== systemd de usuario =="
 cpf "$REPO/systemd/user/audit-packages.service" "$HOME/.config/systemd/user/audit-packages.service"
 cpf "$REPO/systemd/user/audit-packages.timer" "$HOME/.config/systemd/user/audit-packages.timer"
 for f in "$REPO"/systemd/user/xdg-desktop-portal-gtk.service.d/*.conf; do
     cpf "$f" "$HOME/.config/systemd/user/xdg-desktop-portal-gtk.service.d/$(basename "$f")"
 done
+cpf "$REPO/systemd/user/dms.service.d/i18n-es.conf" "$HOME/.config/systemd/user/dms.service.d/i18n-es.conf"
 run "systemctl --user daemon-reload" systemctl --user daemon-reload
 run "systemctl --user enable --now audit-packages.timer" systemctl --user enable --now audit-packages.timer
 
@@ -106,6 +114,17 @@ fi
 
 echo "== greeter (login) en español =="
 run "sudo dms-greeter/install-es.sh" sudo "$REPO/dms-greeter/install-es.sh"
+
+echo "== systemd de sistema =="
+# greetd.service.d/i18n-es.conf lo instala dms-greeter/install-es.sh; el resto va aquí.
+while IFS= read -r -d '' f; do
+    rel="${f#"$REPO"/systemd/system/}"
+    case "$rel" in
+        greetd.service.d/*) continue ;;
+    esac
+    run "sudo install -Dm644 systemd/system/$rel -> /etc/systemd/system/$rel" sudo install -Dm644 "$f" "/etc/systemd/system/$rel"
+done < <(find "$REPO/systemd/system" -type f -print0)
+run "sudo systemctl daemon-reload" sudo systemctl daemon-reload
 
 echo "== root (udev / modprobe) =="
 run "sudo install -m644 udev/rules.d/*.rules -> /etc/udev/rules.d/" sudo install -m644 "$REPO"/udev/rules.d/*.rules /etc/udev/rules.d/
