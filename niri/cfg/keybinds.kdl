@@ -23,6 +23,7 @@ binds {
     Mod+CTRL+Return                     hotkey-overlay-title="App Launcher: DMS spotlight" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Mod+Shift+Q                         hotkey-overlay-title="Powermenu: DMS powermenu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Shift+M                         hotkey-overlay-title="Task Manager: DMS processlist" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    Mod+Less                            hotkey-overlay-title="Notification Center: DMS island" { spawn "dms" "ipc" "call" "island" "notifications"; }
 
     // Please set the text editor of your choice.
     // Mod+Shift+E                               hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }
