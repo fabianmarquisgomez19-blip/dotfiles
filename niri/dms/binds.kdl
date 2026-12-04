@@ -22,6 +22,7 @@ binds {
     Mod+Shift+W hotkey-overlay-title="Create window rule" { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
     Mod+Space hotkey-overlay-title="Application Launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     Mod+V hotkey-overlay-title="Clipboard Manager" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+W hotkey-overlay-title="Weather" { spawn "dms" "ipc" "call" "dash" "toggle" "weather"; }
     Mod+X hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+Y hotkey-overlay-title="Browse Wallpapers" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
     Mod+Z hotkey-overlay-title="Task Manager: DMS processlist" { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
@@ -128,7 +129,7 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
     Mod+T { toggle-window-floating; }
     Mod+Up { focus-window-up; }
-    Mod+W { toggle-column-tabbed-display; }
+    Mod+Alt+W { toggle-column-tabbed-display; }
     Mod+Shift+P { power-off-monitors; }
     Mod+Shift+E { quit; }
     Mod+Return hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }
