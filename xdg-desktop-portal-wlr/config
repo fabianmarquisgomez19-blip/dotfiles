@@ -1,0 +1,6 @@
+# Una sola salida (HDMI-A-2): compartir siempre el monitor completo.
+# chooser_type=none evita depender de fuzzel/wofi. Para poder elegir
+# monitor o ventana, instala fuzzel y usa chooser_type=default.
+[screencast]
+chooser_type=none
+max_fps=30
