@@ -6,7 +6,7 @@ binds {
     Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "decrement" "3"; }
     Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "increment" "3"; }
     Ctrl+XF86Launch1 hotkey-overlay-title="Screenshot: Full Screen" { spawn "dms" "screenshot" "full"; }
-    Mod+A hotkey-overlay-title="Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
+    Mod+A hotkey-overlay-title="App Launcher: DMS island" { spawn "dms" "ipc" "call" "island" "toggle" "launcher"; }
     Mod+Alt+I hotkey-overlay-title="Idle Inhibit" { spawn "dms" "ipc" "call" "inhibit" "toggle"; }
     Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
     Mod+Alt+N hotkey-overlay-title="Night Mode" { spawn "dms" "ipc" "call" "night" "toggle"; }
@@ -38,7 +38,7 @@ binds {
     XF86Launch1 hotkey-overlay-title="Screenshot: Region" { spawn "dms" "screenshot"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
-    XF86TouchpadOff repeat=false allow-when-locked=true { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "false"; }
+    XF86TouchpadOff allow-when-locked=true repeat=false { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "false"; }
     XF86TouchpadOn repeat=false allow-when-locked=true { spawn "dms" "ipc" "call" "niri" "showTouchpadOsd" "true"; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -73,6 +73,7 @@ binds {
     Mod+Shift+U { move-workspace-down; }
     Mod+U { focus-workspace-down; }
     Alt+F4 repeat=false { close-window; }
+    Mod+Alt+W { toggle-column-tabbed-display; }
     Mod+BracketLeft { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+C { center-column; }
@@ -129,7 +130,6 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
     Mod+T { toggle-window-floating; }
     Mod+Up { focus-window-up; }
-    Mod+Alt+W { toggle-column-tabbed-display; }
     Mod+Shift+P { power-off-monitors; }
     Mod+Shift+E { quit; }
     Mod+Return hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }
