@@ -115,6 +115,9 @@ fi
 echo "== greeter (login) en español =="
 run "sudo dms-greeter/install-es.sh" sudo "$REPO/dms-greeter/install-es.sh"
 
+echo "== /usr/local/bin (root) =="
+run "sudo install -Dm755 usr-local/bin/set-cachyos-boot-order -> /usr/local/bin/set-cachyos-boot-order" sudo install -Dm755 "$REPO/usr-local/bin/set-cachyos-boot-order" /usr/local/bin/set-cachyos-boot-order
+
 echo "== systemd de sistema =="
 # greetd.service.d/i18n-es.conf lo instala dms-greeter/install-es.sh; el resto va aquí.
 while IFS= read -r -d '' f; do
@@ -125,6 +128,7 @@ while IFS= read -r -d '' f; do
     run "sudo install -Dm644 systemd/system/$rel -> /etc/systemd/system/$rel" sudo install -Dm644 "$f" "/etc/systemd/system/$rel"
 done < <(find "$REPO/systemd/system" -type f -print0)
 run "sudo systemctl daemon-reload" sudo systemctl daemon-reload
+run "sudo systemctl enable --now fix-boot-order.service" sudo systemctl enable --now fix-boot-order.service
 
 echo "== root (udev / modprobe) =="
 run "sudo install -m644 udev/rules.d/*.rules -> /etc/udev/rules.d/" sudo install -m644 "$REPO"/udev/rules.d/*.rules /etc/udev/rules.d/

@@ -1,0 +1,36 @@
+#!/bin/bash
+# Deja CachyOS primero en el BootOrder de la UEFI.
+# Arch (otra ESP, PNY) va segundo y Windows tercero; ambos son opcionales.
+# Solo falla si CachyOS no está en la NVRAM, que sí sería un problema real.
+set -euo pipefail
+
+efi=$(efibootmgr)
+
+entry() { sed -n "s/^Boot\([0-9A-Fa-f]\{4\}\)\*\{0,1\}[[:space:]]\{1,\}.*$1.*/\1/p" <<<"$efi" | head -1; }
+
+cachy=$(entry 'CachyOS')
+arch=$(entry 'Arch Linux')
+win=$(entry 'Windows Boot Manager')
+
+if [ -z "$cachy" ]; then
+    echo "set-cachyos-boot-order: no encontré CachyOS en NVRAM" >&2
+    exit 1
+fi
+
+order=$(sed -n 's/^BootOrder: //p' <<<"$efi")
+rest=$(printf '%s\n' "$order" | tr ',' '\n' \
+       | grep -vx -e "$cachy" -e "${arch:-x}" -e "${win:-x}" \
+       | awk 'BEGIN{ORS=""} NR>1{print ","} {print}')
+
+new=$cachy
+[ -n "$arch" ] && new="$new,$arch"
+[ -n "$win" ] && new="$new,$win"
+[ -n "$rest" ] && new="$new,$rest"
+
+if [ "$new" = "$order" ]; then
+    echo "set-cachyos-boot-order: ya correcto (BootOrder=$new)"
+    exit 0
+fi
+
+efibootmgr -o "$new" >/dev/null
+echo "set-cachyos-boot-order: BootOrder=$new"

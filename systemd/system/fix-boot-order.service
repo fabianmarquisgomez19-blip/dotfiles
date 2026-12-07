@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep CachyOS first in UEFI boot order (Arch second, Windows optional)
+After=local-fs.target
+ConditionPathExists=/sys/firmware/efi
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/set-cachyos-boot-order
+
+[Install]
+WantedBy=multi-user.target
