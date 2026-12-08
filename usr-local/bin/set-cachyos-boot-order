@@ -1,6 +1,8 @@
 #!/bin/bash
 # Deja CachyOS primero en el BootOrder de la UEFI.
-# Arch (otra ESP, PNY) va segundo y Windows tercero; ambos son opcionales.
+# Las demás entradas (NixOS, Windows, arranque de red...) conservan su orden,
+# salvo que existan "Arch Linux" / "Windows Boot Manager", que se colocan justo
+# detrás. Todas son opcionales: el PNY donde vivía Arch ya no tiene Arch.
 # Solo falla si CachyOS no está en la NVRAM, que sí sería un problema real.
 set -euo pipefail
 
